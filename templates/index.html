@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Princess Day! 👑</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Poppins', cursive, sans-serif;
+            background: linear-gradient(135deg, #ffe6e8, #fbc2eb, #a6c1ee);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #4a4a4a;
+            padding: 15px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* FLOATING BACKGROUND GIFS & HEARTS */
+        .bg-element {
+            position: fixed;
+            bottom: -120px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 8s linear infinite;
+        }
+
+        .bg-gif {
+            width: 120px;
+            height: auto;
+            border-radius: 16px;
+            opacity: 0.9;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .heart {
+            font-size: 28px;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-115vh) scale(1.1) rotate(10deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            z-index: 5;
+            backdrop-filter: blur(6px);
+        }
+
+        h1 { color: #ff477e; margin-bottom: 10px; font-size: 24px; }
+        h2 { color: #ff0055; margin: 20px 0 10px 0; font-size: 19px; }
+        p { font-size: 15px; color: #555; margin-bottom: 15px; }
+
+        .btn {
+            background: #ff477e;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 8px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        .btn:hover { background: #ff0055; transform: scale(1.05); }
+        .btn-no { background: #888; position: absolute; }
+
+        .gif-img {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 15px;
+            margin: 10px 0;
+        }
+
+        /* Modal Popup for Quiz */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 380px;
+            width: 90%;
+        }
+        .quiz-opt {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            background: #f0f0f0;
+            color: #333;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid #ff477e;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .quiz-opt:hover { background: #ffe6e8; }
+
+        /* Main Content Styles */
+        #mainContent { display: none; }
+
+        /* Separate Coupon Cards */
+        .coupon-card {
+            background: rgba(255, 240, 245, 0.95);
+            border: 2px dashed #ff477e;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            box-shadow: 0 4px 10px rgba(255, 71, 126, 0.15);
+        }
+        .coupon-card h3 {
+            color: #ff0055;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        .coupon-btn {
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+        .coupon-btn:hover { transform: scale(1.05); background: #ff0055; }
+
+        /* Default GIF hidden, click par show hogi */
+        .locked-gif {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hidden Background Audio Player -->
+    <audio id="bgMusic" loop>
+        <source src="static/song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Container for Background Animations -->
+    <div id="bgContainer"></div>
+
+    <!-- STEP 1: Entry Gate Screen -->
+    <div class="container" id="gateScreen">
+        <img src="static/gif2.gif" class="gif-img" alt="Cute GIF">
+        <h1>Stop Right There! 👑</h1>
+        <p>This kingdom is strictly reserved for <b>My Princess</b>.<br>Are you her?</p>
+        <div style="height: 60px; position: relative;">
+            <button class="btn" onclick="openQuiz()">Yes, I am! 👸</button>
+            <button class="btn btn-no" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No 😜</button>
+        </div>
+    </div>
+
+    <!-- STEP 2: Quiz Popup -->
+    <div class="modal" id="quizModal">
+        <div class="modal-content">
+            <h2>Royal Verification Quiz 🧐👑</h2>
+            <p style="margin-top: 10px;">Who is the prettiest, most adorable Princess in the entire world?</p>
+            <button class="quiz-opt" onclick="wrongAnswer()">1. Cinderella 👠</button>
+            <button class="quiz-opt" onclick="wrongAnswer()">2. Elsa ❄️</button>
+            <button class="quiz-opt" style="background: #ff477e; color: white;" onclick="unlockSurprise()">3. You (My Forever Princess) 💕</button>
+        </div>
+    </div>
+
+    <!-- STEP 3: Main Surprise Content -->
+    <div class="container" id="mainContent">
+        <h1>Happy Princess Day, My Queen! 👑💖</h1>
+        <p>Treating you like a princess today and every single day!</p>
+
+        <!-- Main GIF -->
+        <img src="static/gif7.gif" class="gif-img" alt="Princess GIF">
+
+        <h2>🎁 Royal Privileges 👑</h2>
+        <p style="font-size: 13px; color: #777;">(Tap to unlock each special privilege!)</p>
+
+        <!-- COUPON 1 -->
+        <div class="coupon-card">
+            <h3>🎟️ Coupon 1: Unlimited Hugs</h3>
+            <img src="static/gif3.gif" class="gif-img locked-gif" id="gif-coupon1" alt="Hug GIF">
+            <br>
+            <button class="coupon-btn" id="btn-coupon1" onclick="unlockPerk('gif-coupon1', 'btn-coupon1', 'Unlimited Warm Hugs & Kisses 💖')">🎁 Tap to Unlock GIF & Claim</button>
+        </div>
+
+        <!-- COUPON 2 -->
+        <div class="coupon-card">
+            <h3>🎟️ Coupon 2: Royal Wish Pass</h3>
+            <img src="static/gif4.gif" class="gif-img locked-gif" id="gif-coupon2" alt="Wish GIF">
+            <br>
+            <button class="coupon-btn" id="btn-coupon2" onclick="unlockPerk('gif-coupon2', 'btn-coupon2', 'Your Wish is My Command All Day! 👑')">🎁 Tap to Unlock GIF & Claim</button>
+        </div>
+
+        <!-- COUPON 3 -->
+        <div class="coupon-card">
+            <h3>🎟️ Coupon 3: Special Treat Pass</h3>
+            <img src="static/gif5.gif" class="gif-img locked-gif" id="gif-coupon3" alt="Treat GIF">
+            <br>
+            <button class="coupon-btn" id="btn-coupon3" onclick="unlockPerk('gif-coupon3', 'btn-coupon3', 'Late Night Ice Cream / Favorite Treat! 🍦')">🎁 Tap to Unlock GIF & Claim</button>
+        </div>
+
+        <p style="margin-top: 20px;">You deserve all the love, hugs, and happiness in the world! 💕✨</p>
+    </div>
+
+    <script>
+        // Background 5 GIFs & Red/Blue Hearts Generator
+        function startBgAnimations() {
+            const container = document.getElementById('bgContainer');
+            
+            // File Names Fixed Here: gifa.gif, gifb.gif ...
+            const bgGifs = [
+                'static/gifa.gif',
+                'static/gifb.gif',
+                'static/gifc.gif',
+                'static/gifd.gif',
+                'static/gife.gif'
+            ];
+
+            const hearts = ['❤️', '💙', '💖', '💙', '🔴', '🔵', '💕'];
+
+            // 1. Spawning Floating Hearts
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('bg-element', 'heart');
+                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 95 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                container.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 8000);
+            }, 400);
+
+            // 2. Spawning 5 Background GIFs
+            setInterval(() => {
+                const img = document.createElement('img');
+                img.classList.add('bg-element', 'bg-gif');
+                img.src = bgGifs[Math.floor(Math.random() * bgGifs.length)];
+                img.style.left = Math.random() * 80 + 'vw';
+                img.style.animationDuration = (Math.random() * 4 + 7) + 's';
+                container.appendChild(img);
+
+                setTimeout(() => img.remove(), 11000);
+            }, 1800);
+        }
+
+        startBgAnimations();
+
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * 160 - 80;
+            const y = Math.random() * 100 - 50;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function openQuiz() {
+            const audio = document.getElementById('bgMusic');
+            audio.play().catch(e => console.log("Audio play blocked by browser"));
+
+            document.getElementById('quizModal').style.display = 'flex';
+        }
+
+        function wrongAnswer() {
+            alert("Wrong Answer! 😜 Try again, Princess!");
+        }
+
+        function unlockSurprise() {
+            document.getElementById('quizModal').style.display = 'none';
+            document.getElementById('gateScreen').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+
+            triggerSprinkles();
+        }
+
+        function unlockPerk(gifId, btnId, perkName) {
+            document.getElementById(gifId).style.display = 'inline-block';
+            document.getElementById(btnId).innerText = "✅ Claimed!";
+            document.getElementById(btnId).style.background = "#28a745";
+
+            triggerSprinkles();
+
+            setTimeout(() => {
+                alert("👑 PRIVILEGE UNLOCKED & CLAIMED! 👑\n\nReward: " + perkName + "\n\nRedeemable immediately from your favorite person! 😉💕");
+            }, 300);
+        }
+
+        function triggerSprinkles() {
+            confetti({
+                particleCount: 100,
+                spread: 80,
+                colors: ['#ff0000', '#0000ff', '#ff69b4', '#00ffff'],
+                origin: { y: 0.6 }
+            });
+        }
+    </script>
+</body>
+</html>
