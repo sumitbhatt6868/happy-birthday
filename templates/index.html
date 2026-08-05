@@ -3,323 +3,880 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Princess Day! 👑</title>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <title>Happy Birthday Piyu! 🎂🎉</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        
+
         body {
-            font-family: 'Poppins', cursive, sans-serif;
-            background: linear-gradient(135deg, #ffe6e8, #fbc2eb, #a6c1ee);
-            min-height: 100vh;
+            /* Full-screen background without black borders */
+            background-color: #0b1329;
+            background-image: linear-gradient(rgba(11, 19, 41, 0.25), rgba(49, 16, 47, 0.35)), url("{{ url_for('static', filename='bg.png') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: 'Poppins', sans-serif;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
+            justify-content: flex-end;
+            min-height: 100vh;
             text-align: center;
-            color: #4a4a4a;
-            padding: 15px;
+            padding: 20px;
+            padding-bottom: 40px;
+            color: #f8fafc;
             position: relative;
             overflow-x: hidden;
+
+            /* Continuous Background floating effect */
+            animation: bgGlowPulse 5s ease-in-out infinite alternate;
         }
 
-        /* FLOATING BACKGROUND GIFS & HEARTS */
-        .bg-element {
+        /* 5 Aug Photo Special Glowing Pulse & Zoom Effect */
+        @keyframes bgGlowPulse {
+            0% {
+                filter: brightness(1) drop-shadow(0 0 0px rgba(56, 189, 248, 0));
+                transform: scale(1);
+            }
+            50% {
+                filter: brightness(1.08) drop-shadow(0 0 15px rgba(56, 189, 248, 0.4));
+                transform: scale(1.01);
+            }
+            100% {
+                filter: brightness(1.03) drop-shadow(0 0 5px rgba(236, 72, 153, 0.3));
+                transform: scale(1);
+            }
+        }
+
+        /* Floating Stars & Hearts in Background */
+        .bg-effects {
             position: fixed;
-            bottom: -120px;
-            user-select: none;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
-            z-index: 1;
-            animation: floatUp 8s linear infinite;
+            z-index: 0;
+            overflow: hidden;
         }
 
-        .bg-gif {
-            width: 120px;
-            height: auto;
-            border-radius: 16px;
-            opacity: 0.9;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        .bubble {
+            position: absolute;
+            bottom: -50px;
+            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5), 0 0 12px rgba(56, 189, 248, 0.4);
+            animation: bubbleUp 7s ease-in infinite;
         }
 
-        .heart {
-            font-size: 28px;
+        @keyframes bubbleUp {
+            0% { transform: translateY(0) scale(0.6); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 1.4rem;
+            animation: floatUp 9s linear infinite;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.8));
         }
 
         @keyframes floatUp {
-            0% {
-                transform: translateY(0) scale(0.8) rotate(0deg);
-                opacity: 0.9;
-            }
-            100% {
-                transform: translateY(-115vh) scale(1.1) rotate(10deg);
+            0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.9; }
+            80% { opacity: 0.9; }
+            100% { transform: translateY(-110vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        .water-ripple {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(56, 189, 248, 0.8);
+            background: rgba(56, 189, 248, 0.15);
+            transform: translate(-50%, -50%) scale(0);
+            animation: rippleAnim 0.8s linear;
+            pointer-events: none;
+            z-index: 999;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+        }
+
+        @keyframes rippleAnim {
+            to {
+                transform: translate(-50%, -50%) scale(6);
                 opacity: 0;
             }
         }
 
-        .container {
-            background: rgba(255, 255, 255, 0.92);
-            padding: 25px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            max-width: 450px;
+        .card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(244, 114, 182, 0.5);
+            padding: 28px 22px;
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(236, 72, 153, 0.4);
+            max-width: 480px;
             width: 100%;
             position: relative;
-            z-index: 5;
-            backdrop-filter: blur(6px);
+            z-index: 10;
+            margin-top: 18vh;
         }
 
-        h1 { color: #ff477e; margin-bottom: 10px; font-size: 24px; }
-        h2 { color: #ff0055; margin: 20px 0 10px 0; font-size: 19px; }
-        p { font-size: 15px; color: #555; margin-bottom: 15px; }
+        h1 {
+            background: linear-gradient(135deg, #38bdf8, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
 
-        .btn {
-            background: #ff477e;
+        .page-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(236, 72, 153, 0.3));
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #38bdf8;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 18px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+
+        .start-btn, .game-btn, .submit-btn {
+            background: linear-gradient(135deg, #ef4444, #ec4899);
             color: white;
             border: none;
-            padding: 12px 25px;
-            font-size: 16px;
+            padding: 12px 24px;
             border-radius: 25px;
-            cursor: pointer;
-            margin: 8px;
-            transition: 0.3s;
+            font-size: 1rem;
             font-weight: bold;
-        }
-        .btn:hover { background: #ff0055; transform: scale(1.05); }
-        .btn-no { background: #888; position: absolute; }
-
-        .gif-img {
-            width: 100%;
-            max-width: 200px;
-            border-radius: 15px;
-            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 8px 0;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
         }
 
-        /* Modal Popup for Quiz */
-        .modal {
+        .start-btn:hover, .game-btn:hover, .submit-btn:hover { transform: scale(1.05); }
+
+        .page { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .message-box {
             display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(30, 41, 59, 0.92);
+            border: 2px dashed #ec4899;
+            padding: 22px 18px;
+            border-radius: 22px;
+            margin: 20px 0;
+            text-align: left;
+            font-size: 0.95rem;
+            color: #f8fafc;
+            line-height: 1.75;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.25);
+        }
+
+        .message-box::before {
+            content: '🌸 ❤️ 🌸';
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            padding: 0 10px;
+            font-size: 0.85rem;
+            border-radius: 10px;
+        }
+
+        .message-box::after {
+            content: '💖 🌺 💖';
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            padding: 0 10px;
+            font-size: 0.85rem;
+            border-radius: 10px;
+        }
+
+        .message-box b {
+            color: #38bdf8;
+            font-size: 1.05rem;
+        }
+
+        .game-box {
+            background: rgba(30, 41, 59, 0.85);
+            border: 2px dashed #38bdf8;
+            padding: 15px;
+            border-radius: 18px;
+            margin-bottom: 15px;
+        }
+
+        .game-arena {
+            width: 100%;
+            height: 140px;
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .target-item {
+            position: absolute;
+            font-size: 2.2rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .text-input {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #38bdf8;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            font-size: 1rem;
+            margin-bottom: 8px;
+            outline: none;
+        }
+
+        .dual-photo-grid {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .dual-photo-grid img {
+            width: 50%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .gift-container {
+            position: relative;
+            width: 100%;
+            min-height: 200px;
+            display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 10;
-        }
-        .modal-content {
-            background: white;
-            padding: 25px;
-            border-radius: 20px;
-            max-width: 380px;
-            width: 90%;
-        }
-        .quiz-opt {
-            display: block;
-            width: 100%;
-            margin: 10px 0;
-            background: #f0f0f0;
-            color: #333;
-            padding: 12px;
-            border-radius: 12px;
-            border: 2px solid #ff477e;
-            font-weight: bold;
             cursor: pointer;
-            font-size: 15px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+            pointer-events: none;
         }
-        .quiz-opt:hover { background: #ffe6e8; }
 
-        /* Main Content Styles */
-        #mainContent { display: none; }
+        .gift-container.unlocked { opacity: 1; pointer-events: auto; }
+        .gift-box { font-size: 75px; animation: bounce 1.5s infinite; }
 
-        /* Separate Coupon Cards */
-        .coupon-card {
-            background: rgba(255, 240, 245, 0.95);
-            border: 2px dashed #ff477e;
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .click-hint {
+            position: absolute;
+            bottom: 5px;
+            font-size: 0.8rem;
+            color: #38bdf8;
+            background: rgba(0,0,0,0.7);
+            padding: 4px 12px;
             border-radius: 15px;
-            padding: 15px;
-            margin: 15px 0;
-            box-shadow: 0 4px 10px rgba(255, 71, 126, 0.15);
         }
-        .coupon-card h3 {
-            color: #ff0055;
-            font-size: 16px;
-            margin-bottom: 8px;
-        }
-        .coupon-btn {
-            background: linear-gradient(45deg, #ff758c, #ff7eb3);
-            color: white;
-            padding: 10px 18px;
-            border-radius: 20px;
-            border: none;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 14px;
-            margin-top: 8px;
-            transition: 0.3s;
-        }
-        .coupon-btn:hover { transform: scale(1.05); background: #ff0055; }
 
-        /* Default GIF hidden, click par show hogi */
-        .locked-gif {
+        .photo-frame {
+            padding: 10px;
+            background: linear-gradient(135deg, #ec4899 0%, #a855f7 50%, #38bdf8 100%);
+            border-radius: 24px;
             display: none;
+            width: 100%;
+            box-shadow: 0 0 25px rgba(236, 72, 153, 0.5);
+            position: relative;
         }
+
+        .photo-frame::before {
+            content: '🌸 ❤️ 🌸';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0f172a;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            border: 1px solid #ec4899;
+        }
+
+        .unboxed-photo {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 16px;
+            display: block;
+        }
+
+        .nav-btn-container { display: flex; justify-content: space-between; gap: 10px; margin-top: 15px; }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .nav-btn.secondary { background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.3); }
+
+        .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 90%; }
+        .memory-card { background: #1e293b; height: 50px; border-radius: 8px; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid #38bdf8; }
+
+        audio { display: none; }
     </style>
 </head>
 <body>
 
-    <!-- Hidden Background Audio Player -->
-    <audio id="bgMusic" loop>
-        <source src="static/song.mp3" type="audio/mpeg">
-    </audio>
+    <div class="bg-effects" id="bgEffects"></div>
 
-    <!-- Container for Background Animations -->
-    <div id="bgContainer"></div>
+    <div class="card">
+        <h1>🎉 Happy Birthday Piyu! 🎂</h1>
 
-    <!-- STEP 1: Entry Gate Screen -->
-    <div class="container" id="gateScreen">
-        <img src="static/gif2.gif" class="gif-img" alt="Cute GIF">
-        <h1>Stop Right There! 👑</h1>
-        <p>This kingdom is strictly reserved for <b>My Princess</b>.<br>Are you her?</p>
-        <div style="height: 60px; position: relative;">
-            <button class="btn" onclick="openQuiz()">Yes, I am! 👸</button>
-            <button class="btn btn-no" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No 😜</button>
-        </div>
-    </div>
-
-    <!-- STEP 2: Quiz Popup -->
-    <div class="modal" id="quizModal">
-        <div class="modal-content">
-            <h2>Royal Verification Quiz 🧐👑</h2>
-            <p style="margin-top: 10px;">Who is the prettiest, most adorable Princess in the entire world?</p>
-            <button class="quiz-opt" onclick="wrongAnswer()">1. Cinderella 👠</button>
-            <button class="quiz-opt" onclick="wrongAnswer()">2. Elsa ❄️</button>
-            <button class="quiz-opt" style="background: #ff477e; color: white;" onclick="unlockSurprise()">3. You (My Forever Princess) 💕</button>
-        </div>
-    </div>
-
-    <!-- STEP 3: Main Surprise Content -->
-    <div class="container" id="mainContent">
-        <h1>Happy Princess Day, My Queen! 👑💖</h1>
-        <p>Treating you like a princess today and every single day!</p>
-
-        <!-- Main GIF -->
-        <img src="static/gif7.gif" class="gif-img" alt="Princess GIF">
-
-        <h2>🎁 Royal Privileges 👑</h2>
-        <p style="font-size: 13px; color: #777;">(Tap to unlock each special privilege!)</p>
-
-        <!-- COUPON 1 -->
-        <div class="coupon-card">
-            <h3>🎟️ Coupon 1: Unlimited Hugs</h3>
-            <img src="static/gif3.gif" class="gif-img locked-gif" id="gif-coupon1" alt="Hug GIF">
-            <br>
-            <button class="coupon-btn" id="btn-coupon1" onclick="unlockPerk('gif-coupon1', 'btn-coupon1', 'Unlimited Warm Hugs & Kisses 💖')">🎁 Tap to Unlock GIF & Claim</button>
+        <!-- START SCREEN -->
+        <div id="welcomeScreen">
+            <p style="margin-bottom: 15px;">Unlock all 12 special gifts and surprise games! 🎁</p>
+            <button class="start-btn" onclick="startSurprise()">Start Surprise 🎁</button>
         </div>
 
-        <!-- COUPON 2 -->
-        <div class="coupon-card">
-            <h3>🎟️ Coupon 2: Royal Wish Pass</h3>
-            <img src="static/gif4.gif" class="gif-img locked-gif" id="gif-coupon2" alt="Wish GIF">
-            <br>
-            <button class="coupon-btn" id="btn-coupon2" onclick="unlockPerk('gif-coupon2', 'btn-coupon2', 'Your Wish is My Command All Day! 👑')">🎁 Tap to Unlock GIF & Claim</button>
-        </div>
+        <div id="surpriseContent" style="display: none;">
 
-        <!-- COUPON 3 -->
-        <div class="coupon-card">
-            <h3>🎟️ Coupon 3: Special Treat Pass</h3>
-            <img src="static/gif5.gif" class="gif-img locked-gif" id="gif-coupon3" alt="Treat GIF">
-            <br>
-            <button class="coupon-btn" id="btn-coupon3" onclick="unlockPerk('gif-coupon3', 'btn-coupon3', 'Late Night Ice Cream / Favorite Treat! 🍦')">🎁 Tap to Unlock GIF & Claim</button>
-        </div>
+            <!-- PAGE 1 -->
+            <div id="page1" class="page active">
+                <span class="page-badge">✨ Gift 1 / 12 ✨</span>
+                <div class="game-box" id="gameBox1">
+                    <p style="color: #fbbf24;">🎮 Game 1: Pop 3 Balloons 🎈</p>
+                    <button class="game-btn" id="startBtn1" onclick="playBalloonGame()">Play Game 🎈</button>
+                    <div class="game-arena" id="arena1" style="display: none;"></div>
+                </div>
+                <div class="gift-container gift-p1" onclick="openGift(this, 'msg1')">
+                    <div class="gift-box">🎁</div>
+                    <div class="click-hint">Locked 🔒</div>
+                    <div class="photo-frame">
+                        <img class="unboxed-photo" src="{{ url_for('static', filename='1.gif') }}" alt="Gift 1">
+                    </div>
+                </div>
+                <div class="message-box" id="msg1">
+                    🎂💖 <b>Happy Birthday, My Dearest Pilibai!</b> 💖🎂<br><br>
+                    🤍 I know how much you miss me... I miss you just as much. 🕊️<br><br>
+                    🥹 Please don't cry. Whenever you miss me, just close your eyes and remember me. I am always right there in your heart. ❤️<br><br>
+                    🌸 May you achieve great success, may all your dreams come true, and may you always stay happy in life. ✨💫<br><br>
+                    🙏 My blessings are always with you. 🤍<br><br>
+                    💝 Happy Birthday, my Pilibai! 🎂✨
+                </div>
+                <div class="nav-btn-container"><button class="nav-btn" onclick="nextPage(2)">Next Gift ➔</button></div>
+            </div>
 
-        <p style="margin-top: 20px;">You deserve all the love, hugs, and happiness in the world! 💕✨</p>
+            <!-- PAGE 2 -->
+            <div id="page2" class="page">
+                <span class="page-badge">✨ Gift 2 / 12 ✨</span>
+                <div class="game-box" id="gameBox2">
+                    <p style="color: #fbbf24; margin-bottom: 8px;">❓ Question: Who is the sweetest person today?</p>
+                    
+                    <div style="background: rgba(15, 23, 42, 0.6); padding: 10px; border-radius: 10px; font-size: 0.85rem; color: #38bdf8; text-align: left; margin-bottom: 12px; display: inline-block;">
+                        <b>Options:</b><br>
+                        A) PIYU<br>
+                        B) SANTA<br>
+                        C) NOBODY
+                    </div>
+
+                    <div style="margin-top: 5px;">
+                        <input type="text" id="typeInput2" class="text-input" placeholder="Type correct answer (e.g. PIYU)">
+                        <br>
+                        <button class="submit-btn" onclick="checkTypingGame(2, 'PIYU')">Unlock 🔓</button>
+                    </div>
+                </div>
+                <div class="gift-container gift-p2" onclick="openGift(this, 'msg2')">
+                    <div class="gift-box">🎁</div>
+                    <div class="click-hint">Locked 🔒</div>
+                    <div class="photo-frame">
+                        <div class="dual-photo-grid">
+                            <img src="{{ url_for('static', filename='2.gif') }}" alt="Pet Photo 1">
+                            <img src="{{ url_for('static', filename='3.gif') }}" alt="Pet Photo 2">
+                        </div>
+                    </div>
+                </div>
+                <div class="message-box" id="msg2">
+                    🐶🐄🤍 <b>Happy Birthday, Dearest Piyu!</b> 🎂💖<br><br>
+                    From your Jivli and your Gato... 🐾🤍<br><br>
+                    Thank you so much for giving us so much love, taking care of us, and making us a part of your family. 🥹❤️<br><br>
+                    We remember every moment spent with you. We will never forget those sweet memories. 🤍✨<br><br>
+                    Even if you can't see us, we are always right beside you. Whenever you miss us, just wear a gentle smile! 😊<br><br>
+                    Love you always, Piyu! 🐶🐄🤍
+                </div>
+                <div class="nav-btn-container">
+                    <button class="nav-btn secondary" onclick="nextPage(1)">⬅️ Back</button>
+                    <button class="nav-btn" onclick="nextPage(3)">Next Gift ➔</button>
+                </div>
+            </div>
+
+            <!-- PAGE 3 -->
+            <div id="page3" class="page">
+                <span class="page-badge">✨ Gift 3 / 12 ✨</span>
+                <div class="game-box" id="gameBox3">
+                    <p style="color: #fbbf24;">🎮 Game 3: Tap 3 Falling Stars ⭐</p>
+                    <button class="game-btn" id="startBtn3" onclick="playCatchGame(3, '⭐')">Play Game ⭐</button>
+                    <div class="game-arena" id="arena3" style="display: none;"></div>
+                </div>
+                <div class="gift-container gift-p3" onclick="openGift(this, 'msg3')">
+                    <div class="gift-box">🎁</div>
+                    <div class="click-hint">Locked 🔒</div>
+                    <div class="photo-frame"><img class="unboxed-photo" src="{{ url_for('static', filename='4.gif') }}" alt="Gift 3"></div>
+                </div>
+                <div class="message-box" id="msg3">
+                    🌟💖 <b>Shine Bright Like My Star, Piyu!</b> 💖🌟<br><br>
+                    Aapki hansi meri poori duniya ko roshan karti hai. Chahe kitna bhi andhera ho, aapki ek chhoti si smile mere dil me ujala bhar deti hai. 🥹✨<br><br>
+                    Aap mere liye wahi ho jo aasmaan ke liye sitare hote hain—khas, anmol aur hamesha chamakne wale! Hamesha aise hi khush raho aur chamakti raho, meri jaan. ❤️💫
+                </div>
+                <div class="nav-btn-container">
+                    <button class="nav-btn secondary" onclick="nextPage(2)">⬅️ Back</button>
+                    <button class="nav-btn" onclick="nextPage(4)">Next Gift ➔</button>
+                </div>
+            </div>
+
+            <!-- PAGE 4 -->
+            <div id="page4" class="page">
+                <span class="page-badge">✨ Gift 4 / 12 ✨</span>
+                <div class="game-box" id="gameBox4">
+                    <p style="color: #fbbf24;">🎁 Game 4: Click the Fast Gift Box 🎁</p>
+                    <button class="game-btn" id="startBtn4" onclick="playFastClickGame(4)">Play Game 🎁</button>
+                    <div class="game-arena" id="arena4" style="display: none;"></div>
+                </div>
+                <div class="gift-container gift-p4" onclick="openGift(this, 'msg4')">
+                    <div class="gift-box">🎁</div>
+                    <div class="click-hint">Locked 🔒</div>
+                    <div class="photo-frame"><img class="unboxed-photo" src="{{ url_for('static', filename='5.gif') }}" alt="Gift 4"></div>
+                </div>
+                <div class="message-box" id="msg4">
+                    🎉🥰 <b>Pure Happiness & Unlimited Love!</b> 🥰🎉<br><br>
+                    Aapka birthday mere liye duniya ka sabse special din hai. Meri bas yahi dua hai ki aapke life me hamesha dher saare surprises, meethi muskaan aur pyari yaadein bhari rahein! 🥳❤️<br><br>
+                    Jab aap khush hoti ho na, toh sach me mera din ban jata hai. Love you so much my sweetheart, happy birthday once again! 🎂🎈✨
+                </div>
+                <div class="nav-btn-container">
+                    <button class="nav-btn secondary" onclick="nextPage(3)">⬅️ Back</button>
+                    <button class="nav-btn" onclick="nextPage(5)">Next Gift ➔</button>
+                </div>
+            </div>
+
+            <!-- PAGE 5 -->
+            <div id="page5" class="page">
+                <span class="page-badge">✨ Gift 5 / 12 ✨</span>
+                <div class="game-box" id="gameBox5">
+                    <p style="color: #fbbf24;">🔤 Game 5: Unscramble "P A H P Y"</p>
+                    <div style="margin-top: 10px;">
+                        <input type="text" id="typeInput5" class="text-input" placeholder="Correct word">
+                        <br>
+                        <button class="submit-btn" onclick="checkTypingGame(5, 'HAPPY')">Submit</button>
+                    </div>
+                </div>
+                <div class="gift-container gift-p5" onclick="openGift(this, 'msg5')">
+                    <div class="gift-box">🎁</div>
+                    <div class="click-hint">Locked 🔒</div>
+                    <div class="photo-frame"><img class="unboxed-photo" src="{{ url_for('static', filename='6.gif') }}" alt="Gift 5"></div>
+                </div>
+                <div class="message-box" id="msg5">
+                    🌸👑 <b>Always Stay Happy, My Queen!</b> 👑🌸<br><br>
+                    Life me chahe koi bhi situation aaye, kabhi pareshan mat hona. Meri sabse badi khushi aapki khushi me hai. Aapki ye pyaari si smile hi meri duniya hai. 💖✨<br><br>
+                    Aap hamesha aise hi khilkhilati raho aur har din ko pyaare tareeke se jiyo. Main hamesha aapke saath hoon! 💕🤗
+                </div>
+                <div class="nav-btn-container">
+                    <button class="nav-btn secondary" onclick="nextPage(4)">⬅️ Back</button>
+                    <button class="nav-btn" onclick="nextPage(6)">Next Gift ➔</button>
+                </div>
+            </div>
+
+            <!-- PAGE 6 -->
+            <div id="page6" class="page">
+                <span class="page-badge">✨ Gift 6 / 12 ✨</span>
+                <div class="game-box" id="gameBox6">
+                    <p style="color: #fbbf24;">🃏 Game 6: Match 2 Same Cards</p>
+                    <button class="game-btn" id="startBtn6" onclick="playMemoryMatchGame()">Play Game 🃏</button>
+                    <div class="game-arena" id="arena6" style="display: none;"></div>
+                </div>
+                <div class="gift-container gift-p6" onclick="openGift(this, 'msg6')">
+                    <div class="gift-box">🎁</div>
+                    <div class="click-hint">Locked 🔒</div>
+                    <div class="photo-frame"><img class="unboxed-photo" src="{{ url_for('static', filename='7.gif') }}" alt="Gift 6"></div>
+                </div>
+                <div class="message-box" id="msg6">
+                    🎈💞 <b>The Best Connection Ever!</b> 💞🎈<br><br>
+                    Jaise cards match hote hain, waise hi hum dono ki vibe ek doosre se kitni perfectly match hoti hai na! Aap sirf ek special person nahi ho, balki meri sabse acchi dost aur mera dil ho. 🌈✨<br><br>
+                    Aapke saath bitaya hua har ek pal bohot pyaara lagta hai. Thank you so much for being in my life! 💘🌷
+                </div>
+                <div class="nav-btn-container">
+                    <button class="nav-btn secondary" onclick="nextPage(5)">⬅️ Back</button>
+                    <button class="nav-btn" onclick="nextPage(7)">Next Gift ➔</button>
+                </div>
+            </div>
+
+            <!-- PAGE 7 -->
+            <div id="page7" class="page">
+                <span class="page-badge">✨ Gift 7 / 12 ✨</span>
+                <div class="game-box" id="gameBox7">
+                    <p style="color: #fbbf24;">🎂 Game 7: Tap to Slice the Cake 🔪</p>
+                    <div style="font-size: 3.5rem; cursor: pointer; margin: 12px 0; user-select: none;" id="cakeSliceIcon7" onclick="sliceCake(7)">🎂</div>
+                    <div id="sliceStatus7" style="font-size: 0.9rem; color: #38bdf8;">Slice 3 times to unbox! (0/3)</div>
+                </div>
+                <div class="gift-container gift-p7" onclick="openGift(this, 'msg7')">
+                    <div class="gift-box">🎁</div>
+                    <div class="click-hint">Locked 🔒</div>
+                    <div class="photo-frame"><img class="unboxed-photo" src="{{ url_for('static', filename='8.gif') }}" alt="Gift 7"></div>
+                </div>
+                <div class="message-box" id="msg7">
+                    🍰💖 <b>Sweetest Cake for the Sweetest Girl!</b> 💖🍰<br><br>
+                    Is cake se bhi kahin zyaada mithaas aapke baaton me aur aapke nature me hai! Aap har roz meri zindagi me pyaar ki mithaas ghol deti ho. 🧁✨<br><br>
+                    Yahi dua hai ki aapki zindagi hamesha meethi yaadon aur dher saare pyaar se bhari rahe. Sweetest birthday to you, Piyu! 🥰❤️
+                </div>
+                <div class="nav-btn-container">
+                    <button class="nav-btn secondary" onclick="nextPage(6)">⬅️ Back</button>
+                    <button class="nav-btn" onclick="nextPage(8)">Next Gift ➔</button>
+                </div>
+            </div>
+
+            <!-- PAGE 8 -->
+            <div id="page8" class="page">
+                <span class="page-badge">✨ Gift 8 / 12 ✨</span>
+                <div class="game-box" id="gameBox8">
+                    <p style="color: #fbbf24;">❓ Quiz: What is today's special occasion?</p>
+                    <button class="game-btn" style="margin-top:8px;" onclick="unlockGifts(8)">Piyu's Birthday! 🎂</button>
+                    <button class="game-btn" onclick="alert('Wrong answer! Try again 😊')">Monday 😴</button>
+                </div>
+                <div class="gift-container gift-p8" onclick="openGift(this, 'msg8')">
+                    <div class="gift-box">🎁</div>
+                    <div class="click-hint">Locked 🔒</div>
+                    <div class="photo-frame"><img class="unboxed-photo" src="{{ url_for('static', filename='9.gif') }}" alt="Gift 8"></div>
+                </div>
+                <div class="message-box" id="msg8">
+                    🎯❤️ <b>Correct Answer & Pure Love!</b> ❤️🎯<br><br>
+                    Bilkul sahi jawaab! Aaj ka din mere calendar ka sabse khoobsurat aur special din hai kyunki aaj aapka janamdin hai! 🥳🎉<br><br>
+                    Aaj ke din ko poori tarah se enjoy karo, dher saari masti karo aur apni favorite cheezein karo. Main har pal aapki khushi celebrate karna chahta hoon! 💕✨
+                </div>
+                <div class="nav-btn-container">
+                    <button class="nav-btn secondary" onclick="nextPage(7)">⬅️ Back</button>
+                    <button class="nav-btn" onclick="nextPage(9)">Next Gift ➔</button>
+                </div>
+            </div>
+
+            <!-- PAGE 9 -->
+            <div id="page9" class="page">
+                <span class="page-badge">✨ Gift 9 / 12 ✨</span>
+                <div class="game-box" id="gameBox9">
+                    <p style="color: #fbbf24;">🎂 Game 9: Click Candle to Blow it Out!</p>
+                    <div style="font-size: 3.5rem; cursor: pointer; margin: 10px 0;" id="candleIcon" onclick="blowCandle(9)">🕯️</div>
+                </div>
+                <div class="gift-container gift-p9" onclick="openGift(this, 'msg9')">
+                    <div class="gift-box">🎁</div>
+                    <div class="click-hint">Locked 🔒</div>
+                    <div class="photo-frame"><img class="unboxed-photo" src="{{ url_for('static', filename='10.gif') }}" alt="Gift 9"></div>
+                </div>
+                <div class="message-box" id="msg9">
+                    🕯️✨ <b>Make A Wish, My Love!</b> ✨🕯️<br><br>
+                    Mom batti bujhaate waqt jo bhi sapna aapne dekha hai, bhagwan kare wo saare sapne jaldi se poore ho jayein! 🌠💫<br><br>
+                    Aap jo bhi chaho wo aapko mile, aap jahan bhi jao safalta aapke kadam chume. Aapki har khwahish poori ho, yahi meri dil se dua hai! ❤️🙏
+                </div>
+                <div class="nav-btn-container">
+                    <button class="nav-btn secondary" onclick="nextPage(8)">⬅️ Back</button>
+                    <button class="nav-btn" onclick="nextPage(10)">Next Gift ➔</button>
+                </div>
+            </div>
+
+            <!-- PAGE 10 -->
+            <div id="page10" class="page">
+                <span class="page-badge">✨ Gift 10 / 12 ✨</span>
+                <div class="game-box" id="gameBox10">
+                    <p style="color: #fbbf24;">💖 Game 10: Collect 3 Hearts 💖</p>
+                    <button class="game-btn" id="startBtn10" onclick="playCatchGame(10, '💖')">Play Game 💖</button>
+                    <div class="game-arena" id="arena10" style="display: none;"></div>
+                </div>
+                <div class="gift-container gift-p10" onclick="openGift(this, 'msg10')">
+                    <div class="gift-box">🎁</div>
+                    <div class="click-hint">Locked 🔒</div>
+                    <div class="photo-frame"><img class="unboxed-photo" src="{{ url_for('static', filename='11.gif') }}" alt="Gift 10"></div>
+                </div>
+                <div class="message-box" id="msg10">
+                    💖💌 <b>Endless Love & Care For You!</b> 💌💖<br><br>
+                    Aap mere liye kitni special ho, ye shabdon me bata pana mushkil hai. Aap mere dil ka sabse khoobsurat hissa ho. 💕✨<br><br>
+                    Sending you infinite hugs, kisses, and warm love on your special birthday. Hamesha muskuraate raho, meri jaan! 🥰❤️
+                </div>
+                <div class="nav-btn-container">
+                    <button class="nav-btn secondary" onclick="nextPage(9)">⬅️ Back</button>
+                    <button class="nav-btn" onclick="nextPage(11)">Next Gift ➔</button>
+                </div>
+            </div>
+
+            <!-- PAGE 11 -->
+            <div id="page11" class="page">
+                <span class="page-badge">✨ Gift 11 / 12 ✨</span>
+                <div class="game-box" id="gameBox11">
+                    <p style="color: #fbbf24;">🎨 Game 11: Pick your Favorite Lucky Color!</p>
+                    <div style="display: flex; gap: 10px; justify-content: center; margin-top: 10px;">
+                        <button class="game-btn" style="background:#ec4899;" onclick="unlockGifts(11)">Pink 💖</button>
+                        <button class="game-btn" style="background:#38bdf8;" onclick="unlockGifts(11)">Blue 💙</button>
+                        <button class="game-btn" style="background:#eab308;" onclick="unlockGifts(11)">Gold ⭐</button>
+                    </div>
+                </div>
+                <div class="gift-container gift-p11" onclick="openGift(this, 'msg11')">
+                    <div class="gift-box">🎁</div>
+                    <div class="click-hint">Locked 🔒</div>
+                    <div class="photo-frame"><img class="unboxed-photo" src="{{ url_for('static', filename='12.gif') }}" alt="Gift 11"></div>
+                </div>
+                <div class="message-box" id="msg11">
+                    👑🥇 <b>Always Loved & Cherished!</b> 🥇👑<br><br>
+                    Aap jo rang chunogi wahi lucky ban jayega! Aap meri life ki sabse khoobsurat blessing ho. ✨🌷<br><br>
+                    Aap meri duniya me jo khushiyan laaye ho, uske liye bohot bohot shukriya. Aap hamesha mere dil ki rani rahogi. Happy Birthday! 💖💫
+                </div>
+                <div class="nav-btn-container">
+                    <button class="nav-btn secondary" onclick="nextPage(10)">⬅️ Back</button>
+                    <button class="nav-btn" onclick="nextPage(12)">Final Gift ➔</button>
+                </div>
+            </div>
+
+            <!-- PAGE 12 (Photo is set to 13.gif properly) -->
+            <div id="page12" class="page">
+                <span class="page-badge">✨ Gift 12 / 12 ✨</span>
+                <div class="game-box" id="gameBox12">
+                    <p style="color: #fbbf24;">🎆 Game 12: Tap 3 Fireworks!</p>
+                    <button class="game-btn" id="startBtn12" onclick="playCatchGame(12, '🎆')">Play Game 🎆</button>
+                    <div class="game-arena" id="arena12" style="display: none;"></div>
+                </div>
+                <div class="gift-container gift-p12" onclick="openGift(this, 'msg12')">
+                    <div class="gift-box">🎁</div>
+                    <div class="click-hint">Locked 🔒</div>
+                    <div class="photo-frame">
+                        <img class="unboxed-photo" src="{{ url_for('static', filename='13.gif') }}" alt="Gift 12">
+                    </div>
+                </div>
+                <div class="message-box" id="msg12">
+                    🎆🎂 <b>Forever & Always, My Dearest Piyu!</b> 🎂🎆<br><br>
+                    Aasmaan ke ye patakhe aur sitare bhi aapki chamak ke aage phike lagte hain. Aap mere liye sab kuch ho! 💖✨<br><br>
+                    Wishing you the most magical, romantic, and happiest birthday ever! Main har saal aapke birthday par aapko aisi hi dher saari khushiyan dena chahta hoon. I love you so much, Piyu! 💕🥳🎉✨
+                </div>
+                <div class="nav-btn-container">
+                    <button class="nav-btn secondary" onclick="nextPage(11)">⬅️ Back</button>
+                    <button class="nav-btn" onclick="nextPage(1)">First Page ✨</button>
+                </div>
+            </div>
+
+            <!-- MUSIC PLAYER -->
+            <audio id="bgMusic" loop>
+                <source src="{{ url_for('static', filename='song.mp3') }}" type="audio/mpeg">
+            </audio>
+
+        </div>
     </div>
 
     <script>
-        // Background 5 GIFs & Red/Blue Hearts Generator
-        function startBgAnimations() {
-            const container = document.getElementById('bgContainer');
+        function createBgEffects() {
+            const container = document.getElementById('bgEffects');
             
-            // File Names Fixed Here: gifa.gif, gifb.gif ...
-            const bgGifs = [
-                'static/gifa.gif',
-                'static/gifb.gif',
-                'static/gifc.gif',
-                'static/gifd.gif',
-                'static/gife.gif'
-            ];
+            for (let i = 0; i < 15; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                const size = (15 + Math.random() * 25) + 'px';
+                bubble.style.width = size;
+                bubble.style.height = size;
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.animationDuration = (5 + Math.random() * 5) + 's';
+                bubble.style.animationDelay = (Math.random() * 4) + 's';
+                container.appendChild(bubble);
+            }
 
-            const hearts = ['❤️', '💙', '💖', '💙', '🔴', '🔵', '💕'];
+            const items = ['💖', '❤️', '🌸', '💙', '✨', '⭐'];
+            for (let i = 0; i < 20; i++) {
+                const el = document.createElement('div');
+                el.classList.add('floating-heart');
+                el.innerText = items[Math.floor(Math.random() * items.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.animationDuration = (6 + Math.random() * 6) + 's';
+                el.style.animationDelay = (Math.random() * 5) + 's';
+                el.style.fontSize = (14 + Math.random() * 16) + 'px';
+                container.appendChild(el);
+            }
+        }
+        createBgEffects();
 
-            // 1. Spawning Floating Hearts
-            setInterval(() => {
-                const heart = document.createElement('div');
-                heart.classList.add('bg-element', 'heart');
-                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
-                heart.style.left = Math.random() * 95 + 'vw';
-                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
-                container.appendChild(heart);
+        document.body.addEventListener('click', function(e) {
+            const ripple = document.createElement('div');
+            ripple.classList.add('water-ripple');
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            const size = Math.random() * 40 + 60;
+            ripple.style.width = size + 'px';
+            ripple.style.height = size + 'px';
+            
+            document.body.appendChild(ripple);
+            setTimeout(() => { ripple.remove(); }, 800);
+        });
 
-                setTimeout(() => heart.remove(), 8000);
-            }, 400);
-
-            // 2. Spawning 5 Background GIFs
-            setInterval(() => {
-                const img = document.createElement('img');
-                img.classList.add('bg-element', 'bg-gif');
-                img.src = bgGifs[Math.floor(Math.random() * bgGifs.length)];
-                img.style.left = Math.random() * 80 + 'vw';
-                img.style.animationDuration = (Math.random() * 4 + 7) + 's';
-                container.appendChild(img);
-
-                setTimeout(() => img.remove(), 11000);
-            }, 1800);
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
+            }
         }
 
-        startBgAnimations();
-
-        function moveButton() {
-            const btn = document.getElementById('noBtn');
-            const x = Math.random() * 160 - 80;
-            const y = Math.random() * 100 - 50;
-            btn.style.transform = `translate(${x}px, ${y}px)`;
+        function startSurprise() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('surpriseContent').style.display = 'block';
+            document.getElementById('bgMusic').play().catch(e=>console.log(e));
+            triggerConfetti();
         }
 
-        function openQuiz() {
-            const audio = document.getElementById('bgMusic');
-            audio.play().catch(e => console.log("Audio play blocked by browser"));
-
-            document.getElementById('quizModal').style.display = 'flex';
-        }
-
-        function wrongAnswer() {
-            alert("Wrong Answer! 😜 Try again, Princess!");
-        }
-
-        function unlockSurprise() {
-            document.getElementById('quizModal').style.display = 'none';
-            document.getElementById('gateScreen').style.display = 'none';
-            document.getElementById('mainContent').style.display = 'block';
-
-            triggerSprinkles();
-        }
-
-        function unlockPerk(gifId, btnId, perkName) {
-            document.getElementById(gifId).style.display = 'inline-block';
-            document.getElementById(btnId).innerText = "✅ Claimed!";
-            document.getElementById(btnId).style.background = "#28a745";
-
-            triggerSprinkles();
-
-            setTimeout(() => {
-                alert("👑 PRIVILEGE UNLOCKED & CLAIMED! 👑\n\nReward: " + perkName + "\n\nRedeemable immediately from your favorite person! 😉💕");
-            }, 300);
-        }
-
-        function triggerSprinkles() {
-            confetti({
-                particleCount: 100,
-                spread: 80,
-                colors: ['#ff0000', '#0000ff', '#ff69b4', '#00ffff'],
-                origin: { y: 0.6 }
+        function unlockGifts(page) {
+            document.getElementById('gameBox' + page).style.display = 'none';
+            const gifts = document.querySelectorAll('.gift-p' + page);
+            gifts.forEach(gift => {
+                gift.classList.add('unlocked');
+                const hint = gift.querySelector('.click-hint');
+                if (hint) hint.innerText = "Tap to Unbox 🎁";
             });
+            triggerConfetti();
+        }
+
+        function openGift(element, msgId) {
+            if (!element.classList.contains('unlocked')) return;
+            element.querySelector('.gift-box').style.display = 'none';
+            if (element.querySelector('.click-hint')) element.querySelector('.click-hint').style.display = 'none';
+            element.querySelector('.photo-frame').style.display = 'block';
+            
+            if (msgId && document.getElementById(msgId)) {
+                document.getElementById(msgId).style.display = 'block';
+            }
+            triggerConfetti();
+        }
+
+        function nextPage(pageNum) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNum).classList.add('active');
+            triggerConfetti();
+        }
+
+        function playBalloonGame() { setupCatchGame(1, '🎈'); }
+        function playCatchGame(num, icon) { setupCatchGame(num, icon); }
+
+        function setupCatchGame(gameNum, icon) {
+            let score = 0;
+            document.getElementById('startBtn' + gameNum).style.display = 'none';
+            const arena = document.getElementById('arena' + gameNum);
+            arena.style.display = 'flex';
+            arena.innerHTML = '';
+
+            function spawn() {
+                if (score >= 3) return;
+                const item = document.createElement('div');
+                item.classList.add('target-item');
+                item.innerText = icon;
+                item.style.left = Math.random() * (arena.clientWidth - 40) + 'px';
+                item.style.top = Math.random() * (arena.clientHeight - 40) + 'px';
+                item.onclick = function() {
+                    score++;
+                    item.remove();
+                    if (score >= 3) unlockGifts(gameNum);
+                    else spawn();
+                };
+                arena.appendChild(item);
+            }
+            spawn();
+        }
+
+        function checkTypingGame(pageNum, correctWord) {
+            const input = document.getElementById('typeInput' + pageNum).value.trim().toUpperCase();
+            if (input === correctWord) unlockGifts(pageNum);
+            else alert('Wrong answer! Please type: ' + correctWord);
+        }
+
+        function playFastClickGame(pageNum) {
+            document.getElementById('startBtn' + pageNum).style.display = 'none';
+            const arena = document.getElementById('arena' + pageNum);
+            arena.style.display = 'flex';
+            const item = document.createElement('div');
+            item.innerText = '🎁';
+            item.style.fontSize = '2.5rem';
+            item.style.cursor = 'pointer';
+            item.onclick = function() { unlockGifts(pageNum); };
+            arena.appendChild(item);
+        }
+
+        let cakeSlices = {};
+        function sliceCake(pageNum) {
+            cakeSlices[pageNum] = (cakeSlices[pageNum] || 0) + 1;
+            const cakeIcon = document.getElementById('cakeSliceIcon' + pageNum);
+            const status = document.getElementById('sliceStatus' + pageNum);
+
+            if (cakeSlices[pageNum] === 1) {
+                cakeIcon.innerText = '🍰';
+                status.innerText = 'Slice 3 times to unbox! (1/3)';
+            } else if (cakeSlices[pageNum] === 2) {
+                cakeIcon.innerText = '🧁';
+                status.innerText = 'Slice 3 times to unbox! (2/3)';
+            } else if (cakeSlices[pageNum] >= 3) {
+                cakeIcon.innerText = '🎉';
+                status.innerText = 'Cake Sliced Perfectly! 🥳';
+                setTimeout(() => { unlockGifts(pageNum); }, 300);
+            }
+        }
+
+        function blowCandle(pageNum) {
+            document.getElementById('candleIcon').innerText = '🎂';
+            setTimeout(() => { unlockGifts(pageNum); }, 500);
+        }
+
+        function playMemoryMatchGame() {
+            document.getElementById('startBtn6').style.display = 'none';
+            const arena = document.getElementById('arena6');
+            arena.style.display = 'flex';
+            arena.innerHTML = `
+                <div class="card-grid">
+                    <div class="memory-card" onclick="flipCard(this, '🎁')">❓</div>
+                    <div class="memory-card" onclick="flipCard(this, '🎈')">❓</div>
+                    <div class="memory-card" onclick="flipCard(this, '🎈')">❓</div>
+                    <div class="memory-card" onclick="flipCard(this, '🎁')">❓</div>
+                </div>
+            `;
+        }
+
+        let flipped = [];
+        function flipCard(card, val) {
+            if (flipped.length >= 2 || card.innerText !== '❓') return;
+            card.innerText = val;
+            flipped.push({ card, val });
+            if (flipped.length === 2) {
+                if (flipped[0].val === flipped[1].val) {
+                    setTimeout(() => unlockGifts(6), 500);
+                } else {
+                    setTimeout(() => {
+                        flipped[0].card.innerText = '❓';
+                        flipped[1].card.innerText = '❓';
+                        flipped = [];
+                    }, 800);
+                }
+            }
         }
     </script>
 </body>
